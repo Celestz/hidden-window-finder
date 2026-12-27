@@ -68,6 +68,7 @@ Everything else is listed under **Visible**, so you can account for every window
 ## Permissions and privacy
 
 The extension makes no network requests and can't read page content. Everything stays in your browser.
+See the [privacy policy](PRIVACY.md).
 
 | Permission | Why it's needed |
 | --- | --- |
@@ -86,6 +87,7 @@ npm test               # detection logic, including simulated monitor, macOS and
 npm run test:browser   # hides and rescues real windows in a throwaway Chrome profile
 npm run screenshots    # retake the images in docs/
 npm run icons          # redraw the icons
+npm run store-images   # rebuild the Chrome Web Store images in store/
 ```
 
 Set `CHROME_PATH` if Chrome isn't in its usual place.

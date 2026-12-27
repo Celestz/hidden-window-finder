@@ -7,6 +7,7 @@
     "test": "node --test tests/detect.test.mjs",
     "test:browser": "node tests/browser.mjs",
     "icons": "node scripts/make-icons.mjs",
-    "screenshots": "node scripts/screenshots.mjs"
+    "screenshots": "node scripts/screenshots.mjs",
+    "store-images": "node scripts/store-images.mjs"
   }
 }

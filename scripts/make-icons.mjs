@@ -2,7 +2,8 @@ import { writeFileSync } from 'node:fs';
 import { launch } from './chrome.mjs';
 
 // A dashed window behind a solid one. The 16px version drops detail to stay legible.
-const svg = (small) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="100%" height="100%">
+// The Chrome Web Store wants 96px of artwork centred in the 128px icon.
+const svg = (small, view = '0 0 32 32') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}" width="100%" height="100%">
   <rect x="${small ? 2 : 2.5}" y="${small ? 2 : 3.5}" width="20" height="17" rx="3" fill="#FFE3DC" stroke="#C2341D"
     stroke-width="${small ? 4 : 2.5}" ${small ? '' : 'stroke-dasharray="4.2 2.6"'}/>
   <rect x="10" y="12" width="20" height="17" rx="3" fill="#1558B0"/>
@@ -18,7 +19,7 @@ try {
     await chrome.send('Emulation.setDeviceMetricsOverride',
       { width: size, height: size, deviceScaleFactor: 1, mobile: false }, s);
     await chrome.evaluate(s,
-      `document.documentElement.style.cssText='margin:0;overflow:hidden';document.body.style.cssText='margin:0;width:${size}px;height:${size}px;line-height:0';document.body.innerHTML=${JSON.stringify(svg(size === 16))}`);
+      `document.documentElement.style.cssText='margin:0;overflow:hidden';document.body.style.cssText='margin:0;width:${size}px;height:${size}px;line-height:0';document.body.innerHTML=${JSON.stringify(svg(size === 16, size === 128 ? '-5.33 -5.33 42.67 42.67' : undefined))}`);
     const { data } = await chrome.send('Page.captureScreenshot', { format: 'png' }, s);
     writeFileSync(new URL(`../extension/icons/${size}.png`, import.meta.url), Buffer.from(data, 'base64'));
   }
