@@ -1,0 +1,11 @@
+{
+  "name": "hidden-window-finder",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/detect.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "icons": "node scripts/make-icons.mjs"
+  }
+}
